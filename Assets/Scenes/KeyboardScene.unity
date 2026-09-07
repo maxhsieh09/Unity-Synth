@@ -262,6 +262,7 @@ MonoBehaviour:
   reflectionGain: 0.5
   jetFeedbackGain: 0.5
   dampingOrder: 1
+  jetBias: 0.1
   isPlaying: 0
   boreFrontValue: 0
 --- !u!4 &1473301245

@@ -11,6 +11,7 @@ public class FluteSynth : MonoBehaviour
     [Range(0f, 1f)]
     public float noiseAmount = 0.2f;
 
+    [Range(0f, 1f)]
     public float inputDelayFraction = 0.1f;
     [Range(0f, 1f)]
     public float outputGain = 0.5f;
@@ -50,10 +51,15 @@ public class FluteSynth : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        isPlaying = Input.GetKey(KeyCode.U);
+        //isPlaying = Input.GetKey(KeyCode.U);
 
         boreDelayLine.length = (int)(sampleRate / frequency);
         inputDelayLine.length = (int)(sampleRate / frequency * inputDelayFraction);
+    }
+    
+    float JetNonlinearity(float x)
+    {
+        return System.MathF.Sin(x * 3f) * 0.4f;
     }
 
     void OnAudioFilterRead(float[] data, int channels)
@@ -70,10 +76,7 @@ public class FluteSynth : MonoBehaviour
 
             input += boreFrontValue * jetFeedbackGain + jetBias;
             input = inputDelayLine.Process(input);
-
-            //float x = Mathf.Clamp(input, -1f, 1f); // Prevent it to go outside the stable region
-            //input = x - x * x * x;
-            input = System.MathF.Sin(input * 3f) * 0.4f;
+            input = JetNonlinearity(input) - JetNonlinearity(jetBias);
 
             float feedbackValue = dampingFilter.Process(boreFrontValue * reflectionGain + input);
 
