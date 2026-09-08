@@ -7,6 +7,25 @@ public interface IAudioFilter
     float Process(float input);
 }
 
+public interface IPolyphonicSynthesizer
+{
+    void TriggerNote(int note);
+    void ReleaseNote(int note);
+}
+
+public interface IFlowSynthesizer
+{
+    void SetState(float frequency, float velocity);
+}
+
+public static class Utils
+{
+    public static float NoteToFrequency(int note)
+    {
+        return Mathf.Pow(2f, (note - 69) / 12f) * 440f;
+    }
+}
+
 public class DelayLine : IAudioFilter
 {
     float[] buffer;
