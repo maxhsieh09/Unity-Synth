@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class StringSynth : MonoBehaviour
+public class PluckedStringSynth : MonoBehaviour
 {
     [Range(0, 1)]
     public float volume = 0.2f;

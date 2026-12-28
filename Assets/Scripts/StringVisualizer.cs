@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-[RequireComponent(typeof(StringSynth), typeof(LineRenderer))]
+[RequireComponent(typeof(PluckedStringSynth), typeof(LineRenderer))]
 public class StringVisualizer : MonoBehaviour
 {
     public float length = 10f;
@@ -14,13 +14,13 @@ public class StringVisualizer : MonoBehaviour
 
     float time = 0f;
 
-    StringSynth stringSynth;
+    PluckedStringSynth stringSynth;
     LineRenderer lineRenderer;
 
     // Start is called before the first frame update
     void Start()
     {
-        stringSynth = GetComponent<StringSynth>();
+        stringSynth = GetComponent<PluckedStringSynth>();
         lineRenderer = GetComponent<LineRenderer>();
         lineRenderer.widthMultiplier = width;
         lineRenderer.positionCount = 4;

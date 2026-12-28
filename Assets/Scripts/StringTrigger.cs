@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[RequireComponent(typeof(StringSynth))]
+[RequireComponent(typeof(PluckedStringSynth))]
 public class StringTrigger : MonoBehaviour
 {
     // Start is called before the first frame update

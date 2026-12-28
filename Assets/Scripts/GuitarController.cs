@@ -100,7 +100,7 @@ public class GuitarController : MonoBehaviour
             visualizer.width = stringWidth;
 
             strings[i].GetComponent<LineRenderer>().material.color = Color.white;
-            strings[i].GetComponent<StringSynth>().Frequency = frequencies[i];
+            strings[i].GetComponent<PluckedStringSynth>().Frequency = frequencies[i];
         }
     }
 
@@ -125,9 +125,9 @@ public class GuitarController : MonoBehaviour
             if (Input.GetKeyDown(pluckKeys[i]))
             {
                 float relativeLength = Mathf.Pow(2f, -CurrentChord.Notes[i] / 12f);
-                strings[i].GetComponent<StringSynth>().pluckPosition = pluckPosition / relativeLength;
+                strings[i].GetComponent<PluckedStringSynth>().pluckPosition = pluckPosition / relativeLength;
                 //strings[i].GetComponent<StringSynth>().volume = maxVolumes[i];
-                strings[i].GetComponent<StringSynth>().Trigger();
+                strings[i].GetComponent<PluckedStringSynth>().Trigger();
             }
         }
 
@@ -192,8 +192,8 @@ public class GuitarController : MonoBehaviour
             }
 
             int note = CurrentChord.Notes[i];
-            strings[i].GetComponent<StringSynth>().Frequency = frequencies[i] * Mathf.Pow(2f, note / 12f);
-            strings[i].GetComponent<StringSynth>().isMuted = CurrentChord.pressIndices[i] == -1;
+            strings[i].GetComponent<PluckedStringSynth>().Frequency = frequencies[i] * Mathf.Pow(2f, note / 12f);
+            strings[i].GetComponent<PluckedStringSynth>().isMuted = CurrentChord.pressIndices[i] == -1;
 
             position = new Vector3(NotePosition(note), StringY(i), 0);
             strings[i].GetComponent<StringVisualizer>().stopPosition = position;
@@ -247,13 +247,13 @@ public class GuitarController : MonoBehaviour
                 float relativeStringLength = Mathf.Pow(2f, -CurrentChord.Notes[i] / 12f);
                 float pluckPosition = relativeMouseX / relativeStringLength;
                 if (pluckPosition < 0 || pluckPosition > 1) continue;
-                strings[i].GetComponent<StringSynth>().pluckPosition = pluckPosition;
+                strings[i].GetComponent<PluckedStringSynth>().pluckPosition = pluckPosition;
 
                 //float volume = mouseSpeed * speedVolumeFactor * maxVolumes[i];
                 //volume = Mathf.Clamp(volume, minVolume, maxVolumes[i]) * Random.Range(0.9f, 1.1f);
                 //strings[i].GetComponent<StringSynth>().volume = volume;
 
-                strings[i].GetComponent<StringSynth>().Trigger();
+                strings[i].GetComponent<PluckedStringSynth>().Trigger();
             }
         }
 
