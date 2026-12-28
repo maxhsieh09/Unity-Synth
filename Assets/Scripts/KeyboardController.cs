@@ -6,7 +6,7 @@ using UnityEngine;
 public class KeyboardController : MonoBehaviour
 {
     public GameObject synthObject;
-    [SerializeField]
+    [SerializeField, Range(48, 72)]
     int referenceNote = 60;
 
     KeyCode[] upperKeys;

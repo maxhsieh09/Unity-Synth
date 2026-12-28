@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class SineSynth : MonoBehaviour, IPolyphonicSynthesizer
 {
+    [Range(0f, 0.5f)]
     public float amplitude = 0.2f;
 
     float sampleRate;
