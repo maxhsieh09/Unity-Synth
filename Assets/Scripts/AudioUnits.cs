@@ -26,6 +26,28 @@ public static class Utils
     }
 }
 
+public class InterpolatedFloat
+{
+    float target;
+    //float sampleRate;
+    SpringMassResonator filter;
+
+    public InterpolatedFloat(float cutoffFrequency = 60f, int sampleRate = 44100)
+    {
+        filter = new(cutoffFrequency, 1f, SpringMassResonator.FilterType.LowPass, sampleRate);
+    }
+
+    public float Get()
+    {
+        return filter.Process(target);
+    }
+
+    public void Set(float x)
+    {
+        target = x;
+    }
+}
+
 public class DelayLine : IAudioFilter
 {
     float[] buffer;
