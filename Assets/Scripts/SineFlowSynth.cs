@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class SineFlowSynth : MonoBehaviour, IFlowSynthesizer
 {
+    [Range(0f, 0.5f)]
     public float volume = 0.2f;
 
     float sampleRate;
